@@ -102,7 +102,7 @@ function renderRoadmap() {
                         <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
                         Open PDF Note
                     </button>
-                    <a href="pages/question-bank.html?subject=${encodeURIComponent(mod.subject)}" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+                    <a href="Pages/question-bank.html?subject=${encodeURIComponent(mod.subject)}" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
                         <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
                         Practice PYQs
                     </a>

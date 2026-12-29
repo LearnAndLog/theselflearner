@@ -31,7 +31,19 @@
                 <span>The Self <span class="text-brand-600 dark:text-brand-400">Learner</span></span>
             </a>
             <span id="fixedStats" class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">0 fixed so far</span>
+            <button onclick="togglePageTheme()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle theme">
+                <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+            </button>
         </div>
+        <nav aria-label="Study tools" class="no-scrollbar flex items-center gap-2 overflow-x-auto border-t border-slate-200 dark:border-slate-800 px-4 py-2 text-xs font-semibold whitespace-nowrap">
+            <a href="../index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+            <a href="question-bank.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Question Bank</a>
+            <a href="mock-test.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Mock Tests</a>
+            <a href="fix-mistakes.html" aria-current="page" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">Fix Mistakes</a>
+            <a href="mastery-map.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Mastery Map</a>
+            <a href="paper-builder.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Paper Builder</a>
+        </nav>
     </header>
 
     <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
@@ -48,6 +60,12 @@
     <script src="../js/mastery-map.js"></script>
     <script>
         if (localStorage.getItem('tsl-theme') === 'dark') document.documentElement.classList.add('dark');
+        if (window.lucide) lucide.createIcons();
+
+        function togglePageTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('tsl-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
 
         function renderMistakes() {
             const batch = window.MistakesEngine ? window.MistakesEngine.getDailyFixBatch(5) : [];

@@ -45,8 +45,8 @@
 
     <!-- Top Announcement Bar -->
     <div class="bg-brand-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
-        <span>New 2026 study resources have been added</span>
-        <a href="#pdf-library" class="underline underline-offset-2 hover:text-brand-100 ml-1 font-semibold">Browse the library</a>
+        <span>Make progress one focused study session at a time</span>
+        <a href="#study-tools" class="underline underline-offset-2 hover:text-brand-100 ml-1 font-semibold">Explore study tools</a>
     </div>
 
     <!-- Header / Navigation -->
@@ -65,11 +65,13 @@
                 </div>
 
                 <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-                    <a href="#pdf-library" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">PDF Library</a>
-                    <a href="#study-roadmap" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Roadmap</a>
-                    <a href="#courses" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Batches</a>
-                    <a href="#results" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Toppers</a>
+                <nav class="hidden lg:flex items-center gap-4 text-xs xl:text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="Pages/question-bank.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">PYQ Bank</a>
+                    <a href="Pages/mock-test.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Mock Tests</a>
+                    <a href="Pages/fix-mistakes.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Fix Mistakes</a>
+                    <a href="Pages/mastery-map.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Mastery Map</a>
+                    <a href="Pages/paper-builder.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Paper Builder</a>
+                    <a href="#pdf-library" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">PDF Notes</a>
                 </nav>
 
                 <!-- Actions -->
@@ -89,18 +91,20 @@
                     </div>
 
                     <!-- Mobile Menu Button -->
-                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" id="mobileMenuButton">
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" id="mobileMenuButton">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
             </div>
         </div>
-        <nav id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+        <nav id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
             <div class="max-w-7xl mx-auto grid grid-cols-2 gap-2">
+                <a href="Pages/question-bank.html" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">PYQ Bank</a>
+                <a href="Pages/mock-test.html" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Mock Tests</a>
+                <a href="Pages/fix-mistakes.html" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Fix Mistakes</a>
+                <a href="Pages/mastery-map.html" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Mastery Map</a>
+                <a href="Pages/paper-builder.html" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Paper Builder</a>
                 <a href="#pdf-library" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">PDF Library</a>
-                <a href="#study-roadmap" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Roadmap</a>
-                <a href="#courses" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Batches</a>
-                <a href="#results" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Toppers</a>
             </div>
         </nav>
     </header>
@@ -160,6 +164,43 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section id="study-tools" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full" aria-labelledby="study-tools-title">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Your learning workspace</p>
+                <h2 id="study-tools-title" class="text-2xl font-extrabold tracking-tight mt-1">Study smarter, every day</h2>
+            </div>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Practice, review, and track your progress in one place.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <a href="Pages/question-bank.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 hover:border-brand-400 hover:shadow-md transition-all">
+                <i data-lucide="library" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+                <h3 class="font-bold mt-3 group-hover:text-brand-600 dark:group-hover:text-brand-400">Question Bank</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Practice PYQs by exam and subject.</p>
+            </a>
+            <a href="Pages/mock-test.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 hover:border-brand-400 hover:shadow-md transition-all">
+                <i data-lucide="timer" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+                <h3 class="font-bold mt-3 group-hover:text-brand-600 dark:group-hover:text-brand-400">Timed Mock Tests</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Build exam confidence under a timer.</p>
+            </a>
+            <a href="Pages/fix-mistakes.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 hover:border-rose-400 hover:shadow-md transition-all">
+                <i data-lucide="rotate-ccw" class="w-5 h-5 text-rose-500"></i>
+                <h3 class="font-bold mt-3 group-hover:text-rose-600">Fix Mistakes</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Revisit missed questions with spaced review.</p>
+            </a>
+            <a href="Pages/mastery-map.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 hover:border-emerald-400 hover:shadow-md transition-all">
+                <i data-lucide="chart-no-axes-column-increasing" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                <h3 class="font-bold mt-3 group-hover:text-emerald-600">Mastery Map</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">See strengths and topics to revisit.</p>
+            </a>
+            <a href="Pages/paper-builder.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 hover:border-amber-400 hover:shadow-md transition-all">
+                <i data-lucide="file-plus-2" class="w-5 h-5 text-amber-600 dark:text-amber-400"></i>
+                <h3 class="font-bold mt-3 group-hover:text-amber-600">Paper Builder</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Create and print a practice paper.</p>
+            </a>
         </div>
     </section>
 
@@ -472,6 +513,10 @@
     </div>
 
     <!-- JavaScript Application Logic -->
-    <script src="app.js"></script>
+    <script src="js/data-questions.js"></script>
+    <script src="js/data-pdfs.js"></script>
+    <script src="js/mistakes-engine.js"></script>
+    <script src="js/mastery-map.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>

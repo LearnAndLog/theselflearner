@@ -88,6 +88,42 @@ input:focus-visible {
     animation: modal-in 180ms ease-out;
 }
 
+.mastery-fix {
+    color: #be123c;
+    background-color: #fff1f2;
+    border-color: #fecdd3;
+}
+
+.mastery-nearly {
+    color: #b45309;
+    background-color: #fffbeb;
+    border-color: #fde68a;
+}
+
+.mastery-mastered {
+    color: #047857;
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+.dark .mastery-fix {
+    color: #fda4af;
+    background-color: rgb(136 19 55 / 0.3);
+    border-color: #881337;
+}
+
+.dark .mastery-nearly {
+    color: #fcd34d;
+    background-color: rgb(120 53 15 / 0.3);
+    border-color: #78350f;
+}
+
+.dark .mastery-mastered {
+    color: #6ee7b7;
+    background-color: rgb(6 78 59 / 0.3);
+    border-color: #065f46;
+}
+
 @keyframes modal-in {
     from {
         opacity: 0;
@@ -110,5 +146,30 @@ input:focus-visible {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    body {
+        display: block;
+        background: #fff !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    #questionPaperSheet,
+    #answerKeySheet {
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .print-page-break {
+        break-before: page;
+        page-break-before: always;
     }
 }

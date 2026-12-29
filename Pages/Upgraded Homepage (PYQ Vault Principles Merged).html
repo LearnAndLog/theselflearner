@@ -36,14 +36,14 @@
             };
         }
     </script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
     <!-- Top Announcement Bar -->
     <div class="bg-brand-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
         <span>New: Interactive PYQ Bank, Timed Mocks & Teacher Paper Builder are live!</span>
-        <a href="pages/mock-test.html" class="underline underline-offset-2 hover:text-brand-100 ml-1 font-semibold">Take a Mock Test</a>
+        <a href="mock-test.html" class="underline underline-offset-2 hover:text-brand-100 ml-1 font-semibold">Take a Mock Test</a>
     </div>
 
     <!-- Sticky Header / Navigation -->
@@ -51,7 +51,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Logo -->
-                <a href="index.html" class="flex items-center gap-2.5">
+                <a href="../index.html" class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
                         <i data-lucide="graduation-cap" class="w-5 h-5"></i>
                     </div>
@@ -63,14 +63,14 @@
 
                 <!-- Desktop Nav (PYQ Vault Style) -->
                 <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
-                    <a href="pages/question-bank.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">PYQs</a>
-                    <a href="pages/mock-test.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Mocks</a>
-                    <a href="pages/fix-mistakes.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-1">
+                    <a href="question-bank.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">PYQs</a>
+                    <a href="mock-test.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Mocks</a>
+                    <a href="fix-mistakes.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-1">
                         Fix Mistakes
                         <span id="statMistakeCount" class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300 text-[10px] font-bold">0</span>
                     </a>
-                    <a href="pages/mastery-map.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Mastery Map</a>
-                    <a href="pages/paper-builder.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Paper Builder</a>
+                    <a href="mastery-map.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Mastery Map</a>
+                    <a href="paper-builder.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Paper Builder</a>
                     <a href="#pdf-library" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">PDF Notes</a>
                 </nav>
 
@@ -97,11 +97,11 @@
         <!-- Mobile Menu -->
         <nav id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
             <div class="max-w-7xl mx-auto grid grid-cols-2 gap-2 text-sm font-semibold">
-                <a href="pages/question-bank.html" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">PYQ Bank</a>
-                <a href="pages/mock-test.html" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Mock Tests</a>
-                <a href="pages/fix-mistakes.html" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Fix Mistakes</a>
-                <a href="pages/mastery-map.html" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Mastery Map</a>
-                <a href="pages/paper-builder.html" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Paper Builder</a>
+                <a href="question-bank.html" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">PYQ Bank</a>
+                <a href="mock-test.html" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Mock Tests</a>
+                <a href="fix-mistakes.html" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Fix Mistakes</a>
+                <a href="mastery-map.html" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Mastery Map</a>
+                <a href="paper-builder.html" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Paper Builder</a>
                 <a href="#pdf-library" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">PDF Library</a>
             </div>
         </nav>
@@ -127,11 +127,11 @@
 
                 <!-- Primary CTAs -->
                 <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="pages/mock-test.html" class="px-6 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm transition-colors shadow-lg shadow-brand-500/25 flex items-center gap-2">
+                    <a href="mock-test.html" class="px-6 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm transition-colors shadow-lg shadow-brand-500/25 flex items-center gap-2">
                         <i data-lucide="timer" class="w-4 h-4"></i>
                         Sit a Timed Mock Test
                     </a>
-                    <a href="pages/question-bank.html" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-colors flex items-center gap-2">
+                    <a href="question-bank.html" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-colors flex items-center gap-2">
                         <i data-lucide="layers" class="w-4 h-4"></i>
                         Browse PYQ Bank
                     </a>
@@ -141,13 +141,13 @@
                 <div class="mt-7">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Pick your exam or class</p>
                     <div class="flex flex-wrap gap-2">
-                        <a href="pages/question-bank.html?exam=Class%2012" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">Class 12</a>
-                        <a href="pages/question-bank.html?exam=Class%2011" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">Class 11</a>
-                        <a href="pages/question-bank.html?exam=Class%2010" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">Class 10</a>
-                        <a href="pages/question-bank.html?exam=Class%208" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">Class 8</a>
-                        <a href="pages/question-bank.html?exam=JEE%20Main" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">JEE Main</a>
-                        <a href="pages/question-bank.html?exam=NEET" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">NEET UG</a>
-                        <a href="pages/question-bank.html?exam=NDA" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">NDA</a>
+                        <a href="question-bank.html?exam=Class%2012" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">Class 12</a>
+                        <a href="question-bank.html?exam=Class%2011" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">Class 11</a>
+                        <a href="question-bank.html?exam=Class%2010" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">Class 10</a>
+                        <a href="question-bank.html?exam=Class%208" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">Class 8</a>
+                        <a href="question-bank.html?exam=JEE%20Main" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">JEE Main</a>
+                        <a href="question-bank.html?exam=NEET" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">NEET UG</a>
+                        <a href="question-bank.html?exam=NDA" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">NDA</a>
                     </div>
                 </div>
 
@@ -177,7 +177,7 @@
                 <h3 class="text-xl sm:text-2xl font-bold tracking-tight">How it works</h3>
                 <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Three simple steps to turn practice into higher exam marks.</p>
             </div>
-            <a href="pages/paper-builder.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">
+            <a href="paper-builder.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">
                 <i data-lucide="printer" class="w-4 h-4"></i>
                 For teachers: Build a paper
             </a>
@@ -185,7 +185,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <!-- Step 1 -->
-            <a href="pages/mock-test.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:border-brand-400 hover:shadow-md transition-all">
+            <a href="mock-test.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:border-brand-400 hover:shadow-md transition-all">
                 <div class="flex items-center justify-between mb-4">
                     <span class="w-8 h-8 rounded-xl bg-brand-600 text-white text-sm font-bold flex items-center justify-center">1</span>
                     <i data-lucide="timer" class="w-5 h-5 text-brand-500"></i>
@@ -198,7 +198,7 @@
             </a>
 
             <!-- Step 2 -->
-            <a href="pages/fix-mistakes.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:border-rose-400 hover:shadow-md transition-all">
+            <a href="fix-mistakes.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:border-rose-400 hover:shadow-md transition-all">
                 <div class="flex items-center justify-between mb-4">
                     <span class="w-8 h-8 rounded-xl bg-rose-600 text-white text-sm font-bold flex items-center justify-center">2</span>
                     <span id="tourMistakeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold mastery-fix border">0 to fix</span>
@@ -211,7 +211,7 @@
             </a>
 
             <!-- Step 3 -->
-            <a href="pages/mastery-map.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:border-emerald-400 hover:shadow-md transition-all">
+            <a href="mastery-map.html" class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:border-emerald-400 hover:shadow-md transition-all">
                 <div class="flex items-center justify-between mb-4">
                     <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white text-sm font-bold flex items-center justify-center">3</span>
                     <div class="flex items-center gap-1">
@@ -315,7 +315,7 @@
                     <p class="text-xs text-brand-100 mt-1.5 leading-relaxed">
                         Pick subject, chapter & difficulty—then print a clean Question Paper and a separate Answer Key.
                     </p>
-                    <a href="pages/paper-builder.html" class="mt-4 w-full py-2.5 rounded-xl bg-white text-brand-700 font-bold text-xs sm:text-sm hover:bg-brand-50 transition-colors flex items-center justify-center gap-2">
+                    <a href="paper-builder.html" class="mt-4 w-full py-2.5 rounded-xl bg-white text-brand-700 font-bold text-xs sm:text-sm hover:bg-brand-50 transition-colors flex items-center justify-center gap-2">
                         Make a Question Paper
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
@@ -364,28 +364,28 @@
                 <div>
                     <h4 class="font-bold text-slate-900 dark:text-white mb-3">Explore</h4>
                     <ul class="space-y-2 text-slate-500 dark:text-slate-400">
-                        <li><a href="pages/question-bank.html" class="hover:text-brand-600">Question Bank</a></li>
-                        <li><a href="pages/mock-test.html" class="hover:text-brand-600">Timed Mock Tests</a></li>
-                        <li><a href="pages/fix-mistakes.html" class="hover:text-brand-600">Fix Mistakes</a></li>
-                        <li><a href="pages/mastery-map.html" class="hover:text-brand-600">Mastery Map</a></li>
-                        <li><a href="pages/paper-builder.html" class="hover:text-brand-600">Teacher Paper Builder</a></li>
+                        <li><a href="question-bank.html" class="hover:text-brand-600">Question Bank</a></li>
+                        <li><a href="mock-test.html" class="hover:text-brand-600">Timed Mock Tests</a></li>
+                        <li><a href="fix-mistakes.html" class="hover:text-brand-600">Fix Mistakes</a></li>
+                        <li><a href="mastery-map.html" class="hover:text-brand-600">Mastery Map</a></li>
+                        <li><a href="paper-builder.html" class="hover:text-brand-600">Teacher Paper Builder</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="font-bold text-slate-900 dark:text-white mb-3">By Class</h4>
                     <ul class="space-y-2 text-slate-500 dark:text-slate-400">
-                        <li><a href="pages/question-bank.html?exam=Class%2012" class="hover:text-brand-600">Class 12 Boards</a></li>
-                        <li><a href="pages/question-bank.html?exam=Class%2011" class="hover:text-brand-600">Class 11 Foundation</a></li>
-                        <li><a href="pages/question-bank.html?exam=Class%2010" class="hover:text-brand-600">Class 10 Boards</a></li>
-                        <li><a href="pages/question-bank.html?exam=Class%208" class="hover:text-brand-600">Class 8 Notes</a></li>
+                        <li><a href="question-bank.html?exam=Class%2012" class="hover:text-brand-600">Class 12 Boards</a></li>
+                        <li><a href="question-bank.html?exam=Class%2011" class="hover:text-brand-600">Class 11 Foundation</a></li>
+                        <li><a href="question-bank.html?exam=Class%2010" class="hover:text-brand-600">Class 10 Boards</a></li>
+                        <li><a href="question-bank.html?exam=Class%208" class="hover:text-brand-600">Class 8 Notes</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="font-bold text-slate-900 dark:text-white mb-3">Entrance Exams</h4>
                     <ul class="space-y-2 text-slate-500 dark:text-slate-400">
-                        <li><a href="pages/question-bank.html?exam=JEE%20Main" class="hover:text-brand-600">JEE Main</a></li>
-                        <li><a href="pages/question-bank.html?exam=NEET" class="hover:text-brand-600">NEET UG</a></li>
-                        <li><a href="pages/question-bank.html?exam=NDA" class="hover:text-brand-600">NDA Maths & GAT</a></li>
+                        <li><a href="question-bank.html?exam=JEE%20Main" class="hover:text-brand-600">JEE Main</a></li>
+                        <li><a href="question-bank.html?exam=NEET" class="hover:text-brand-600">NEET UG</a></li>
+                        <li><a href="question-bank.html?exam=NDA" class="hover:text-brand-600">NDA Maths & GAT</a></li>
                     </ul>
                 </div>
                 <div>
@@ -476,10 +476,10 @@
     </div>
 
     <!-- Modular Scripts (Single Source of Truth -> Engines -> Homepage App) -->
-    <script src="js/data-questions.js"></script>
-    <script src="js/data-pdfs.js"></script>
-    <script src="js/mistakes-engine.js"></script>
-    <script src="js/mastery-map.js"></script>
-    <script src="js/app.js"></script>
+    <script src="../js/data-questions.js"></script>
+    <script src="../js/data-pdfs.js"></script>
+    <script src="../js/mistakes-engine.js"></script>
+    <script src="../js/mastery-map.js"></script>
+    <script src="../js/app.js"></script>
 </body>
 </html>
