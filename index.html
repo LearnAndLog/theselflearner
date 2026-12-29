@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="Free study notes, PDF resources, mock tests and exam roadmaps for Class 10, Class 11, Class 12, JEE and NEET students.">
+    <title>The Self Learner | Free PDF Notes, Study Material & Mock Tests</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                        },
+                        colors: {
+                            brand: {
+                                50: '#eef2ff',
+                                100: '#e0e7ff',
+                                500: '#6366f1',
+                                600: '#4f46e5',
+                                700: '#4338ca',
+                                900: '#312e81',
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <span>New 2026 study resources have been added</span>
+        <a href="#pdf-library" class="underline underline-offset-2 hover:text-brand-100 ml-1 font-semibold">Browse the library</a>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg leading-tight tracking-tight">The Self <span class="text-brand-600 dark:text-brand-400">Learner</span></h1>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wider">Study Portal & PDFs</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#pdf-library" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">PDF Library</a>
+                    <a href="#study-roadmap" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Roadmap</a>
+                    <a href="#courses" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Batches</a>
+                    <a href="#results" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Toppers</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Dark Mode Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle theme" title="Toggle theme">
+                        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    </button>
+
+                    <!-- Auth / Account Button -->
+                    <div id="authArea" class="flex items-center gap-2">
+                        <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                            <span>Login</span>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" id="mobileMenuButton">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <nav id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+            <div class="max-w-7xl mx-auto grid grid-cols-2 gap-2">
+                <a href="#pdf-library" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">PDF Library</a>
+                <a href="#study-roadmap" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Roadmap</a>
+                <a href="#courses" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Batches</a>
+                <a href="#results" onclick="toggleMobileMenu(true)" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Toppers</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Hero Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-6 w-full">
+        <div class="hero-grid bg-gradient-to-br from-slate-900 via-brand-900 to-indigo-950 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+            <!-- Decorative blobs -->
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-500 rounded-full blur-3xl opacity-25 pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-emerald-500 rounded-full blur-3xl opacity-20 pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-medium text-brand-100 mb-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    100% Free Study Material • Updated Daily
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                    Download Free Notes, PDFs & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-emerald-300">Mock Tests</span>
+                </h2>
+                <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Find the right notes, mock tests and chapter resources for your next exam. Everything is organized and easy to search.
+                </p>
+
+                <!-- Search Bar -->
+                <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            oninput="filterPDFs()"
+                            placeholder="Search PDFs (e.g., Physics, Calculus, Mock Test)..."
+                            class="w-full pl-11 pr-11 py-3.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-400 shadow-lg"
+                        >
+                        <button id="clearSearch" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-700" aria-label="Clear search">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <a href="#pdf-library" class="px-6 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm text-center transition-colors shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2">
+                        Explore Library
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="mt-7 grid grid-cols-3 gap-3 max-w-lg">
+                    <div class="border-l border-white/15 pl-3">
+                        <p class="text-lg sm:text-xl font-extrabold">150+</p>
+                        <p class="text-[10px] sm:text-xs text-slate-400">Study PDFs</p>
+                    </div>
+                    <div class="border-l border-white/15 pl-3">
+                        <p class="text-lg sm:text-xl font-extrabold">5 Tracks</p>
+                        <p class="text-[10px] sm:text-xs text-slate-400">Classes & exams</p>
+                    </div>
+                    <div class="border-l border-white/15 pl-3">
+                        <p class="text-lg sm:text-xl font-extrabold">Free</p>
+                        <p class="text-[10px] sm:text-xs text-slate-400">Always</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT GRID: Left (PDF Library & Content) + Right (Sticky Ad Sidebar) -->
+    <main id="pdf-library" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT COLUMN: PDF Resources (8 cols on desktop) -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <!-- Header & Category Filters -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold tracking-tight">Study Material & PDFs</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Showing <span id="pdfCount" class="font-semibold text-slate-800 dark:text-slate-200">0</span> verified resources</p>
+                    </div>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryFilters">
+                    <button onclick="setCategory('All')" class="category-btn active whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all">All Resources</button>
+                    <button onclick="setCategory('Physics')" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition-all">Physics</button>
+                    <button onclick="setCategory('Chemistry')" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition-all">Chemistry</button>
+                    <button onclick="setCategory('Mathematics')" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition-all">Mathematics</button>
+                    <button onclick="setCategory('Mock Tests')" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition-all">Mock Tests</button>
+                    <button onclick="setCategory('Previous Papers')" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition-all">PYQs</button>
+                </div>
+
+                <!-- PDF Grid (In-Feed Ad is injected automatically by JS between cards) -->
+                <div id="pdfGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Dynamic PDF Cards will render here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <i data-lucide="file-question" class="w-12 h-12 text-slate-400 mx-auto mb-3"></i>
+                    <h4 class="font-semibold text-base">No PDFs found</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try clearing your search or selecting another subject.</p>
+                </div>
+
+                <!-- Chronological Study Material Sidebar & Roadmap -->
+                <section id="study-roadmap" class="pt-6">
+                    <div class="mb-4">
+                        <h3 class="text-xl font-bold tracking-tight flex items-center gap-2">
+                            <i data-lucide="calendar-days" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+                            Chronological Study Roadmap
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Step-by-step study materials arranged in order for different classes & examinations.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-12">
+                        <!-- Sidebar: Classes & Exams -->
+                        <div class="md:col-span-4 bg-slate-50 dark:bg-slate-800/40 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 p-4">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">Classes & Exams</p>
+                            <div id="roadmapSidebar" class="flex md:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+                                <!-- Dynamic Class/Exam Buttons -->
+                            </div>
+                        </div>
+
+                        <!-- Main Content: Chronological Timeline -->
+                        <div class="md:col-span-8 p-5 sm:p-6">
+                            <div class="flex items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100 dark:border-slate-800">
+                                <div>
+                                    <h4 id="roadmapTitle" class="font-bold text-lg">Class 12 Boards</h4>
+                                    <p id="roadmapSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Chronological sequence of chapters & PDFs</p>
+                                </div>
+                                <span id="roadmapBadge" class="shrink-0 px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-[11px] font-bold">4 Modules</span>
+                            </div>
+
+                            <!-- Timeline List -->
+                            <div id="roadmapTimeline" class="relative space-y-5 pl-6 before:content-[''] before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-700">
+                                <!-- Dynamic Timeline Items -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Courses / Batches Section (Good for high-margin institute leads) -->
+                <section id="courses" class="pt-6">
+                    <h3 class="text-xl font-bold tracking-tight mb-4">Offline & Online Coaching Batches</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-brand-400 transition-all">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 text-[11px] font-bold">ENROLLING NOW</span>
+                            <h4 class="font-bold text-lg mt-3">Target 2026 Foundation Batch</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Complete syllabus coverage, daily DPPs, and weekly OMR mock tests.</p>
+                            <button onclick="showToast('Inquiry form opened! Connect this to your Google Form or WhatsApp.')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm hover:opacity-90 transition-opacity">
+                                Book Free Demo Class
+                            </button>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-brand-400 transition-all">
+                            <span class="px-2.5 py-1 rounded-md bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300 text-[11px] font-bold">TEST SERIES</span>
+                            <h4 class="font-bold text-lg mt-3">All-India Rank Booster Series</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">25 full-length tests with detailed video solutions & rank analysis.</p>
+                            <button onclick="showToast('Redirecting to Test Series registration...')" class="mt-4 w-full py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                View Test Schedule
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN: Sticky Monetization Sidebar (4 cols on desktop) -->
+            <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+                
+                <!-- Community & Updates Card -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Join Official Telegram</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">12,400+ Active Students</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                        Get instant alerts whenever we upload new PDFs, formula sheets, and exam notifications.
+                    </p>
+                    <button onclick="showToast('Link your Telegram channel here to bring repeat traffic (more ad views!).')" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                        Join Free Channel
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Today's Study Plan -->
+                <div class="bg-slate-900 dark:bg-brand-950 border border-slate-800 dark:border-brand-900 rounded-2xl p-5 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-brand-300">Quick plan</p>
+                            <h4 class="font-bold text-sm mt-1">Today’s focus</h4>
+                        </div>
+                        <i data-lucide="timer" class="w-5 h-5 text-brand-300"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 text-xs text-slate-200"><input type="checkbox" class="accent-brand-500"> Review 1 chapter</label>
+                        <label class="flex items-center gap-3 text-xs text-slate-200"><input type="checkbox" class="accent-brand-500"> Solve 20 practice questions</label>
+                        <label class="flex items-center gap-3 text-xs text-slate-200"><input type="checkbox" class="accent-brand-500"> Take a 30-minute mock</label>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- Results / Social Proof Section -->
+    <section id="results" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <h3 class="text-2xl font-bold tracking-tight">Our Recent Toppers</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Trusted by thousands of students preparing with our study material.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">99.8%</p>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Highest Score</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">450+</p>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Selections</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">150+</p>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Free PDFs</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">50K+</p>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Monthly Downloads</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Essential for Google AdSense Approval: Privacy Policy, About, Contact) -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto pb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+                <div class="flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-200">
+                    <i data-lucide="graduation-cap" class="w-5 h-5 text-brand-600"></i>
+                    The Self Learner
+                </div>
+                <div class="flex flex-wrap justify-center gap-5 text-xs font-medium">
+                    <button onclick="showToast('Add an About Us page describing your coaching institute for AdSense approval.')" class="hover:text-brand-600">About Us</button>
+                    <button onclick="showToast('Add a Privacy Policy mentioning Google AdSense cookies (required for approval).')" class="hover:text-brand-600">Privacy Policy</button>
+                    <button onclick="showToast('Add Terms & Conditions before submitting to AdSense.')" class="hover:text-brand-600">Terms of Service</button>
+                    <button onclick="showToast('Add your institute email, phone & address here.')" class="hover:text-brand-600">Contact Us</button>
+                </div>
+                <p class="text-xs">© 2026 The Self Learner. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DOWNLOAD / INTERSTITIAL AD MODAL -->
+    <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
+            <button onclick="closeDownloadModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="file-text" class="w-6 h-6"></i>
+                </div>
+                <h3 id="modalPdfTitle" class="font-bold text-lg leading-snug">PDF Title</h3>
+                <p id="modalPdfMeta" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Subject • Size</p>
+            </div>
+
+            <div class="bg-brand-50 dark:bg-brand-900/20 border border-brand-100 dark:border-brand-800/60 rounded-2xl p-4 my-5 text-center">
+                <i data-lucide="shield-check" class="w-5 h-5 mx-auto text-brand-600 dark:text-brand-400"></i>
+                <p class="mt-2 text-sm font-semibold text-brand-700 dark:text-brand-300">Free educational resource</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">The resource will open in a new tab.</p>
+            </div>
+
+            <button id="finalDownloadBtn" onclick="triggerActualDownload()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                <span>Open Study Resource</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MONETIZATION & NOTION MIGRATION GUIDE MODAL -->
+    <div id="setupGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
+            <button onclick="closeSetupGuide()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <h3 class="text-2xl font-extrabold tracking-tight flex items-center gap-2">
+                <i data-lucide="rocket" class="w-6 h-6 text-brand-600"></i>
+                Launch & Monetize Guide
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Since you already have your PDFs on Notion, here is how to turn this site into a revenue-generating portal:</p>
+
+            <div class="mt-6 space-y-4 text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <h4 class="font-bold text-brand-600 dark:text-brand-400">1. Add Your Existing PDFs (1 Minute)</h4>
+                    <p class="text-slate-600 dark:text-slate-300 mt-1">
+                        Open this HTML file and find the <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs font-mono">pdfData</code> array inside the <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs font-mono">&lt;script&gt;</code> tag. Paste your existing Google Drive or Notion PDF share links into the <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs font-mono">url</code> field.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <h4 class="font-bold text-emerald-600 dark:text-emerald-400">2. Host It for Free on a Custom Domain</h4>
+                    <p class="text-slate-600 dark:text-slate-300 mt-1">
+                        Upload this single <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs font-mono">index.html</code> file to <strong>Netlify</strong>, <strong>Vercel</strong>, or <strong>GitHub Pages</strong> for free. Connect a custom domain (e.g., <em>theselflearner.in</em>) — Google AdSense requires a custom domain (not Notion).
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <h4 class="font-bold text-amber-600 dark:text-amber-400">3. Connect Google AdSense</h4>
+                    <p class="text-slate-600 dark:text-slate-300 mt-1">
+                        Sign up at <strong>adsense.google.com</strong>. Once approved, paste your AdSense code inside the dashed placeholder boxes marked <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs font-mono">ad-slot-pattern</code>.
+                    </p>
+                </div>
+            </div>
+
+            <button onclick="closeSetupGuide()" class="mt-6 w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors">
+                Got It, Let's Explore!
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used!) -->
+    <div id="toast" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-xl">
+        <i data-lucide="info" class="w-4 h-4 text-brand-400 dark:text-brand-600 shrink-0"></i>
+        <span id="toastMessage">Notification</span>
+    </div>
+
+    <!-- LOGIN / SIGN UP MODAL (Connects to Flask app.py) -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <h3 id="authTitle" class="font-bold text-xl">Student Login</h3>
+                <p id="authSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sign in to The Self Learner portal</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-5">
+                <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all">Login</button>
+                <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all">Sign Up</button>
+            </div>
+
+            <form id="authForm" onsubmit="submitAuthForm(event)" class="space-y-3.5">
+                <div id="nameField" class="hidden">
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Full Name</label>
+                    <input type="text" id="authName" placeholder="e.g., Rahul Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Email Address</label>
+                    <input type="email" id="authEmail" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Password</label>
+                    <input type="password" id="authPassword" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <p id="authError" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/20 px-3 py-2 rounded-lg"></p>
+
+                <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors shadow-sm">
+                    Login to Portal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

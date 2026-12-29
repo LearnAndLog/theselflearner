@@ -1,0 +1,114 @@
+/* The Self Learner - supplemental styles */
+:root {
+    color-scheme: light;
+}
+
+:root.dark {
+    color-scheme: dark;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+button,
+a,
+input {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(99, 102, 241, 0.35);
+    outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hero-grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.pdf-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.pdf-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: linear-gradient(180deg, #6366f1, #818cf8);
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.pdf-card:hover::before {
+    opacity: 1;
+}
+
+.ad-slot-pattern {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(99, 102, 241, 0.025),
+        rgba(99, 102, 241, 0.025) 10px,
+        rgba(99, 102, 241, 0.06) 10px,
+        rgba(99, 102, 241, 0.06) 20px
+    );
+}
+
+.dark .ad-slot-pattern {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(99, 102, 241, 0.05),
+        rgba(99, 102, 241, 0.05) 10px,
+        rgba(99, 102, 241, 0.12) 10px,
+        rgba(99, 102, 241, 0.12) 20px
+    );
+}
+
+.modal-panel {
+    animation: modal-in 180ms ease-out;
+}
+
+@keyframes modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
