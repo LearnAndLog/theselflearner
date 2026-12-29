@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastery Map | The Self Learner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['Inter', 'sans-serif'] },
+                        colors: { brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' } }
+                    }
+                }
+            };
+        }
+    </script>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center gap-2 font-bold text-base">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-slate-500"></i>
+                <span>The Self <span class="text-brand-600 dark:text-brand-400">Learner</span></span>
+            </a>
+            <div class="flex items-center gap-3 text-[11px] font-bold">
+                <span class="px-2 py-0.5 rounded-full mastery-fix border">to fix &lt;50%</span>
+                <span class="px-2 py-0.5 rounded-full mastery-nearly border">nearly 50–75%</span>
+                <span class="px-2 py-0.5 rounded-full mastery-mastered border">mastered &gt;75%</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Progress · Mastery Map</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Every chapter & subtopic colored by your actual accuracy.</p>
+            </div>
+            <button onclick="resetAll()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline w-fit">Reset local progress</button>
+        </div>
+
+        <div id="mapGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </main>
+
+    <script src="../js/data-questions.js"></script>
+    <script src="../js/mistakes-engine.js"></script>
+    <script src="../js/mastery-map.js"></script>
+    <script>
+        if (localStorage.getItem('tsl-theme') === 'dark') document.documentElement.classList.add('dark');
+
+        function renderMap() {
+            const summary = window.MasteryMap ? window.MasteryMap.getChapterSummary() : [];
+            document.getElementById('mapGrid').innerHTML = summary.map(ch => `
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-bold text-slate-400 uppercase">${ch.subject}</p>
+                            <h3 class="font-bold text-lg">${ch.chapter}</h3>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${ch.status.className}">${ch.status.label}</span>
+                    </div>
+                    <div class="space-y-2.5">
+                        ${ch.subtopics.map(s => `
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium">${s.subtopic}</span>
+                                    <span class="font-bold text-slate-500">${s.total > 0 ? `${s.accuracy}% (${s.correct}/${s.total})` : '—'}</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full ${s.status.barColor}" style="width: ${s.total > 0 ? Math.max(8, s.accuracy) : 0}%"></div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <a href="question-bank.html?subject=${encodeURIComponent(ch.subject)}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">
+                        Practise ${ch.chapter} →
+                    </a>
+                </div>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function resetAll() {
+            window.MasteryMap.resetProgress();
+            window.MistakesEngine.clearAll();
+            renderMap();
+        }
+
+        renderMap();
+    </script>
+</body>
+</html>

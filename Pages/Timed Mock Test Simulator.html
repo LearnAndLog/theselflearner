@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timed Mock Test | The Self Learner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['Inter', 'sans-serif'] },
+                        colors: { brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' } }
+                    }
+                }
+            };
+        }
+    </script>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center gap-2 font-bold text-base">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-slate-500"></i>
+                <span>The Self <span class="text-brand-600 dark:text-brand-400">Learner</span></span>
+            </a>
+            <div id="timerBox" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-sm font-bold font-mono">
+                <i data-lucide="timer" class="w-4 h-4"></i>
+                <span id="timerText">10:00</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl mx-auto px-4 sm:px-6 py-8 w-full">
+        <!-- SETUP SCREEN -->
+        <section id="setupScreen" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 text-center space-y-5">
+            <div class="w-14 h-14 rounded-2xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto">
+                <i data-lucide="timer" class="w-7 h-7"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Timed Mock Test</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Auto-graded with standard <strong>+4 / −1</strong> marking. Wrong answers go straight to your Fix Mistakes queue.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-md mx-auto">
+                <div>
+                    <label class="text-xs font-bold text-slate-500">Subject</label>
+                    <select id="mockSubject" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
+                        <option value="All">All Subjects (Mixed)</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-500">Duration (minutes)</label>
+                    <select id="mockDuration" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
+                        <option value="5">5 Minutes</option>
+                        <option value="10" selected>10 Minutes</option>
+                        <option value="20">20 Minutes</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="beginMock()" class="px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg transition-colors">
+                Start Timed Test
+            </button>
+        </section>
+
+        <!-- ACTIVE TEST SCREEN -->
+        <section id="testScreen" class="hidden space-y-5">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                <span id="qProgress">Question 1 of 10</span>
+                <button onclick="finishMock()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Submit Test</button>
+            </div>
+            <div id="activeQuestionCard" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8"></div>
+            <div class="flex items-center justify-between">
+                <button onclick="navigate(-1)" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Previous</button>
+                <button onclick="navigate(1)" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Next Question</button>
+            </div>
+        </section>
+
+        <!-- RESULT SCORECARD -->
+        <section id="resultScreen" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="text-center">
+                <h2 class="text-2xl font-extrabold">Your Mock Test Result</h2>
+                <p id="resultScore" class="text-4xl font-extrabold text-brand-600 dark:text-brand-400 mt-2">0 / 0</p>
+                <p id="resultMeta" class="text-xs text-slate-500 mt-1"></p>
+            </div>
+            <div id="subjectSplit" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="fix-mistakes.html" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Fix Mistakes Now</a>
+                <a href="mastery-map.html" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">View Mastery Map</a>
+                <button onclick="location.reload()" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold">Take Another</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/data-questions.js"></script>
+    <script src="../js/mistakes-engine.js"></script>
+    <script src="../js/mastery-map.js"></script>
+    <script src="../js/quiz-engine.js"></script>
+    <script>
+        if (localStorage.getItem('tsl-theme') === 'dark') document.documentElement.classList.add('dark');
+        if (window.lucide) lucide.createIcons();
+
+        function beginMock() {
+            const subject = document.getElementById('mockSubject').value;
+            const duration = Number(document.getElementById('mockDuration').value);
+            const questions = (window.questionBank || []).filter(q => subject === 'All' || q.subject === subject);
+
+            document.getElementById('setupScreen').classList.add('hidden');
+            document.getElementById('testScreen').classList.remove('hidden');
+            document.getElementById('timerBox').classList.remove('hidden');
+            document.getElementById('timerBox').classList.add('flex');
+
+            QuizEngine.startTest(
+                questions,
+                duration,
+                (formatted) => { document.getElementById('timerText').textContent = formatted; },
+                (result) => showResult(result)
+            );
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const qs = QuizEngine.getQuestions();
+            const idx = QuizEngine.getCurrentIndex();
+            const q = qs[idx];
+            if (!q) return;
+
+            document.getElementById('qProgress').textContent = `Question ${idx + 1} of ${qs.length}`;
+            const picked = QuizEngine.getAnswer(q.id);
+
+            document.getElementById('activeQuestionCard').innerHTML = `
+                <div class="flex flex-wrap gap-2 text-[11px] font-bold mb-3">
+                    <span class="px-2.5 py-0.5 rounded bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">${q.subject}</span>
+                    <span class="px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${q.chapter}</span>
+                </div>
+                <h3 class="text-lg font-bold leading-relaxed mb-5">${q.question}</h3>
+                <div class="space-y-2.5">
+                    ${q.options.map((opt, i) => `
+                        <button onclick="pick('${q.id}', ${i})" class="w-full text-left px-4 py-3 rounded-xl border text-sm font-medium transition-all ${picked === i ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200' : 'border-slate-200 dark:border-slate-700 hover:border-brand-400'}">
+                            <span class="font-bold mr-2">${String.fromCharCode(65 + i)}.</span>${opt}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function pick(qId, optIdx) {
+            QuizEngine.selectAnswer(qId, optIdx);
+            renderQuestion();
+        }
+
+        function navigate(delta) {
+            QuizEngine.setIndex(QuizEngine.getCurrentIndex() + delta);
+            renderQuestion();
+        }
+
+        function finishMock() {
+            QuizEngine.submitTest();
+        }
+
+        function showResult(r) {
+            document.getElementById('testScreen').classList.add('hidden');
+            document.getElementById('timerBox').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            document.getElementById('resultScore').textContent = `${r.score} / ${r.maxScore}`;
+            document.getElementById('resultMeta').textContent = `${r.correct} right • ${r.wrong} wrong • ${r.skipped} skipped • ${r.accuracy}% accuracy • Time: ${r.timeTaken}`;
+
+            document.getElementById('subjectSplit').innerHTML = Object.entries(r.subjectSplit).map(([sub, s]) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="font-bold text-sm">${sub}</p>
+                    <p class="text-xs text-slate-500 mt-1">${s.correct} right / ${s.wrong} wrong / ${s.skipped} left</p>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

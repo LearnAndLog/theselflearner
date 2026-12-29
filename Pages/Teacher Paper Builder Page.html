@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Paper Builder | The Self Learner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['Inter', 'sans-serif'] },
+                        colors: { brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' } }
+                    }
+                }
+            };
+        }
+    </script>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <header class="no-print sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center gap-2 font-bold text-base">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-slate-500"></i>
+                <span>The Self <span class="text-brand-600 dark:text-brand-400">Learner</span></span>
+            </a>
+            <button onclick="PaperBuilder.printPaper()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                Print Paper + Answer Key
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+        <!-- Controls (hidden when printing) -->
+        <section class="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+                <label class="text-[11px] font-bold text-slate-500">Subject</label>
+                <select id="pbSubject" onchange="renderPaper()" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm"></select>
+            </div>
+            <div>
+                <label class="text-[11px] font-bold text-slate-500">Chapter</label>
+                <select id="pbChapter" onchange="renderPaper()" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm"></select>
+            </div>
+            <div>
+                <label class="text-[11px] font-bold text-slate-500">Difficulty</label>
+                <select id="pbDifficulty" onchange="renderPaper()" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    <option value="All">All Levels</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Hard">Hard</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-[11px] font-bold text-slate-500">Max Questions</label>
+                <input type="number" id="pbLimit" value="10" min="1" max="50" onchange="renderPaper()" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+            </div>
+        </section>
+
+        <!-- Printable Question Paper -->
+        <section id="questionPaperSheet" class="bg-white text-slate-900 border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm"></section>
+
+        <!-- Printable Separate Answer Key -->
+        <section id="answerKeySheet" class="print-page-break bg-white text-slate-900 border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm"></section>
+    </main>
+
+    <script src="../js/data-questions.js"></script>
+    <script src="../js/paper-builder.js"></script>
+    <script>
+        if (localStorage.getItem('tsl-theme') === 'dark') document.documentElement.classList.add('dark');
+
+        const meta = PaperBuilder.getMetaOptions();
+        document.getElementById('pbSubject').innerHTML = meta.subjects.map(s => `<option value="${s}">${s === 'All' ? 'All Subjects' : s}</option>`).join('');
+        document.getElementById('pbChapter').innerHTML = meta.chapters.map(c => `<option value="${c}">${c === 'All' ? 'All Chapters' : c}</option>`).join('');
+
+        function renderPaper() {
+            const subject = document.getElementById('pbSubject').value;
+            const chapter = document.getElementById('pbChapter').value;
+            const difficulty = document.getElementById('pbDifficulty').value;
+            const limit = document.getElementById('pbLimit').value;
+
+            const qs = PaperBuilder.filterQuestions({ subject, chapter, difficulty, limit });
+
+            document.getElementById('questionPaperSheet').innerHTML = `
+                <div class="border-b-2 border-slate-900 pb-4 mb-6 text-center">
+                    <h1 class="text-2xl font-extrabold uppercase tracking-wide">The Self Learner — Question Paper</h1>
+                    <p class="text-xs text-slate-600 mt-1">${subject === 'All' ? 'Mixed Subjects' : subject} • ${chapter === 'All' ? 'All Chapters' : chapter} • ${qs.length} Questions • Max Marks: ${qs.length * 4}</p>
+                </div>
+                <ol class="space-y-5 list-decimal list-inside text-sm">
+                    ${qs.map(q => `
+                        <li>
+                            <span class="font-semibold">${q.question}</span>
+                            <div class="grid grid-cols-2 gap-1.5 mt-2 pl-5 text-xs text-slate-700">
+                                ${q.options.map((opt, idx) => `<div>(${String.fromCharCode(97 + idx)}) ${opt}</div>`).join('')}
+                            </div>
+                        </li>
+                    `).join('')}
+                </ol>
+            `;
+
+            document.getElementById('answerKeySheet').innerHTML = `
+                <div class="border-b-2 border-slate-900 pb-3 mb-5 text-center">
+                    <h2 class="text-xl font-extrabold uppercase">Answer Key & Worked Solutions</h2>
+                </div>
+                <ol class="space-y-3 list-decimal list-inside text-xs sm:text-sm">
+                    ${qs.map(q => `
+                        <li>
+                            <strong>(${String.fromCharCode(97 + q.correctAnswer)}) ${q.options[q.correctAnswer]}</strong>
+                            <span class="text-slate-600"> — ${q.solution}</span>
+                        </li>
+                    `).join('')}
+                </ol>
+            `;
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        renderPaper();
+    </script>
+</body>
+</html>

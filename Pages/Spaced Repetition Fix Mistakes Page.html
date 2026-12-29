@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fix Mistakes | The Self Learner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['Inter', 'sans-serif'] },
+                        colors: { brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' } }
+                    }
+                }
+            };
+        }
+    </script>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center gap-2 font-bold text-base">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-slate-500"></i>
+                <span>The Self <span class="text-brand-600 dark:text-brand-400">Learner</span></span>
+            </a>
+            <span id="fixedStats" class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">0 fixed so far</span>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+        <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Fix Your Mistakes</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Five missed questions at a time. Get one right and it leaves the list; miss it and it comes back.</p>
+        </div>
+
+        <div id="mistakesList" class="space-y-4"></div>
+    </main>
+
+    <script src="../js/data-questions.js"></script>
+    <script src="../js/mistakes-engine.js"></script>
+    <script src="../js/mastery-map.js"></script>
+    <script>
+        if (localStorage.getItem('tsl-theme') === 'dark') document.documentElement.classList.add('dark');
+
+        function renderMistakes() {
+            const batch = window.MistakesEngine ? window.MistakesEngine.getDailyFixBatch(5) : [];
+            const fixed = window.MistakesEngine ? window.MistakesEngine.getFixedCount() : 0;
+            document.getElementById('fixedStats').textContent = `${fixed} fixed so far`;
+
+            const container = document.getElementById('mistakesList');
+            if (!batch.length) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-10 text-center space-y-3">
+                        <i data-lucide="check-circle-2" class="w-12 h-12 text-emerald-500 mx-auto"></i>
+                        <h3 class="text-xl font-bold">All clear! No mistakes to fix.</h3>
+                        <p class="text-sm text-slate-500">Take a timed mock test or practice in the Question Bank. Any missed questions will appear here.</p>
+                        <div class="pt-2 flex justify-center gap-3">
+                            <a href="mock-test.html" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">Take a Mock Test</a>
+                            <a href="question-bank.html" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold">Browse PYQs</a>
+                        </div>
+                    </div>
+                `;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = batch.map((q, i) => `
+                <article class="bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/50 rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold mb-3">
+                        <span class="px-2.5 py-0.5 rounded-full mastery-fix border">Missed ${q.missedCount}×</span>
+                        <span class="text-slate-500">${q.subject} → ${q.chapter}</span>
+                    </div>
+                    <h3 class="font-semibold text-base mb-4">Q${i + 1}. ${q.question}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="attemptFix('${q.id}', ${idx})" class="w-full text-left px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-400 text-sm">
+                                <span class="font-bold mr-2">${String.fromCharCode(65 + idx)}.</span>${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </article>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function attemptFix(qId, optIdx) {
+            const q = (window.questionBank || []).find(item => item.id === qId);
+            if (!q) return;
+            const isCorrect = optIdx === q.correctAnswer;
+            window.MasteryMap.recordAttempt(q, isCorrect);
+            renderMistakes();
+        }
+
+        renderMistakes();
+    </script>
+</body>
+</html>

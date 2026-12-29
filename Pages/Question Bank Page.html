@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PYQ Question Bank | The Self Learner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['Inter', 'sans-serif'] },
+                        colors: { brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' } }
+                    }
+                }
+            };
+        }
+    </script>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center gap-2 font-bold text-base">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-slate-500"></i>
+                <span>The Self <span class="text-brand-600 dark:text-brand-400">Learner</span></span>
+            </a>
+            <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="question-bank.html" class="text-brand-600 dark:text-brand-400 font-semibold">PYQs</a>
+                <a href="mock-test.html" class="hover:text-brand-600">Mocks</a>
+                <a href="fix-mistakes.html" class="hover:text-brand-600">Fix Mistakes</a>
+                <a href="mastery-map.html" class="hover:text-brand-600">Mastery Map</a>
+                <a href="paper-builder.html" class="hover:text-brand-600">Paper Builder</a>
+            </nav>
+            <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle theme">
+                <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">PYQ Question Bank</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Filter by exam, subject, chapter, or difficulty. Every attempt updates your Mastery Map.</p>
+            </div>
+            <span id="qCount" class="text-xs font-bold px-3 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 w-fit">0 Questions</span>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <select id="filterExam" onchange="renderBank()" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium"></select>
+            <select id="filterSubject" onchange="renderBank()" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium"></select>
+            <select id="filterDifficulty" onchange="renderBank()" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium">
+                <option value="All">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Hard">Hard</option>
+            </select>
+            <input type="text" id="filterSearch" oninput="renderBank()" placeholder="Search keyword..." class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+        </div>
+
+        <!-- Question Cards -->
+        <div id="questionList" class="space-y-4"></div>
+    </main>
+
+    <script src="../js/data-questions.js"></script>
+    <script src="../js/mistakes-engine.js"></script>
+    <script src="../js/mastery-map.js"></script>
+    <script>
+        const bank = window.questionBank || [];
+        const savedTheme = localStorage.getItem('tsl-theme');
+        if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+
+        function populateSelect(id, values, label) {
+            const el = document.getElementById(id);
+            el.innerHTML = `<option value="All">All ${label}</option>` + values.map(v => `<option value="${v}">${v}</option>`).join('');
+        }
+
+        populateSelect('filterExam', [...new Set(bank.map(q => q.exam))], 'Exams/Classes');
+        populateSelect('filterSubject', [...new Set(bank.map(q => q.subject))], 'Subjects');
+
+        // Apply URL query params (from Homepage pills)
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('exam')) document.getElementById('filterExam').value = params.get('exam');
+        if (params.get('subject')) document.getElementById('filterSubject').value = params.get('subject');
+
+        function checkOption(qId, optIdx) {
+            const q = bank.find(item => item.id === qId);
+            if (!q) return;
+            const isCorrect = optIdx === q.correctAnswer;
+            if (window.MasteryMap) window.MasteryMap.recordAttempt(q, isCorrect);
+
+            const container = document.getElementById(`opts-${qId}`);
+            container.querySelectorAll('button').forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correctAnswer) {
+                    btn.className = "w-full text-left px-4 py-2.5 rounded-xl border border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 text-sm font-semibold";
+                } else if (idx === optIdx && !isCorrect) {
+                    btn.className = "w-full text-left px-4 py-2.5 rounded-xl border border-rose-500 bg-rose-50 dark:bg-rose-900/30 text-rose-800 dark:text-rose-200 text-sm font-semibold";
+                }
+            });
+            document.getElementById(`sol-${qId}`).classList.remove('hidden');
+        }
+
+        function renderBank() {
+            const exam = document.getElementById('filterExam').value;
+            const subject = document.getElementById('filterSubject').value;
+            const diff = document.getElementById('filterDifficulty').value;
+            const query = document.getElementById('filterSearch').value.toLowerCase().trim();
+
+            const filtered = bank.filter(q => {
+                return (exam === 'All' || q.exam === exam || q.classLevel === exam)
+                    && (subject === 'All' || q.subject === subject)
+                    && (diff === 'All' || q.difficulty === diff)
+                    && (!query || q.question.toLowerCase().includes(query) || q.chapter.toLowerCase().includes(query) || q.subtopic.toLowerCase().includes(query));
+            });
+
+            document.getElementById('qCount').textContent = `${filtered.length} Questions`;
+            const list = document.getElementById('questionList');
+
+            if (!filtered.length) {
+                list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-500">No questions match your filters.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map((q, i) => `
+                <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold mb-3">
+                        <span class="px-2.5 py-0.5 rounded-md bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">${q.exam} ${q.year}</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${q.subject} → ${q.chapter}</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">${q.difficulty}</span>
+                    </div>
+                    <h3 class="font-semibold text-base leading-relaxed mb-4">Q${i + 1}. ${q.question}</h3>
+                    <div id="opts-${q.id}" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="checkOption('${q.id}', ${idx})" class="w-full text-left px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-400 text-sm transition-colors">
+                                <span class="font-bold mr-2">${String.fromCharCode(65 + idx)}.</span>${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="sol-${q.id}" class="hidden mt-4 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/50 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                        <strong class="text-emerald-700 dark:text-emerald-300">Worked Solution:</strong> ${q.solution}
+                    </div>
+                </article>
+            `).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        renderBank();
+    </script>
+</body>
+</html>
